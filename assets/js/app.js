@@ -1,4 +1,4 @@
-import { STRINGS, ALLERGENS, DIETS } from './i18n.js?v=3';
+import { STRINGS, ALLERGENS, DIETS } from './i18n.js?v=4';
 
 /* ------------------------------------------------------------------ *
  * Small helpers
@@ -467,7 +467,7 @@ function quickLookHash() {
   const n = cfg.nutrition;
   const contains = ALLERGENS.filter((a) => cfg.allergens.has(a));
   const issues = problems(cfg);
-  const params = new URLSearchParams({
+  const data = {
     lang: state.lang,
     n: L(c.dish.name),
     p: money(cfg.price),
@@ -477,18 +477,23 @@ function quickLookHash() {
     h: issues.allergens.map((a) => t('allergen_' + a).toLowerCase()).join(','),
     af: t('noneListed'),
     cta: t('arAddShort'),
-  });
+  };
   if (hasPrefs()) {
     const changed = changedChoiceLabels(c.dish, c.sel);
     if (problemCount(issues)) {
-      params.set('fit', 'no');
-      params.set('ft', issues.diet.length && !issues.allergens.length ? issueText(issues) : t('notForYou'));
-    }
-    else if (changed.length) { params.set('fit', 'adj'); params.set('ft', t('adjustedShort')); }
-    else { params.set('fit', 'ok'); params.set('ft', t('suits')); }
+      data.fit = 'no';
+      data.ft = issues.diet.length && !issues.allergens.length ? issueText(issues) : t('notForYou');
+    } else if (changed.length) { data.fit = 'adj'; data.ft = t('adjustedShort'); }
+    else { data.fit = 'ok'; data.ft = t('suits'); }
   }
+  // Quick Look splits the banner link at every "&", so all details travel
+  // as one URL-safe base64 value.
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  let bin = '';
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  const packed = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   const banner = new URL('ar-banner.html', location.href);
-  banner.search = params.toString();
+  banner.search = `?d=${packed}`;
   banner.hash = '';
   return `#custom=${encodeURIComponent(banner.toString())}&customHeight=large`;
 }
