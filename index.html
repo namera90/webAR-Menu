@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teduh Café · 3D &amp; AR Menu</title>
+  <meta name="description" content="See every dish in 3D and place it on your table with augmented reality before you order.">
+  <meta name="theme-color" content="#F5F1EA">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="modulepreload" href="assets/js/app.js">
+</head>
+<body>
+  <a class="skip" href="#menu">Skip to menu</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M5 14c3-6 8-9 11-9s8 3 11 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 14v13M10 27h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand__text"><span class="brand__name" data-brand-name>Teduh</span><span class="brand__tag" data-brand-tag>Café &amp; Kitchen</span></span>
+      </div>
+      <div class="topbar__actions">
+        <span class="table-pill" id="tablePill" hidden></span>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" class="lang__btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang__btn" data-lang="bm" aria-pressed="false">BM</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="intro">
+      <p class="intro__greet" data-i18n="greet"></p>
+      <h1 class="intro__title" data-i18n="heroTitle"></h1>
+      <p class="intro__sub" data-i18n="heroSub"></p>
+      <button type="button" class="link-btn" id="howBtn">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span data-i18n="howItWorks"></span>
+      </button>
+    </section>
+
+    <div class="toolbar" id="toolbar">
+      <div class="toolbar__row">
+        <label class="search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr" data-i18n="searchLabel"></span>
+          <input id="search" type="search" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="searchPh">
+        </label>
+        <button type="button" class="pref-btn" id="prefBtn" aria-haspopup="dialog">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+          <span data-i18n="prefs"></span>
+          <span class="count" id="prefCount" hidden></span>
+        </button>
+      </div>
+      <nav class="tabs" id="tabs" aria-label="Categories"></nav>
+    </div>
+
+    <p class="pref-summary" id="prefSummary" hidden></p>
+
+    <section id="menu" class="menu" aria-live="polite"></section>
+
+    <footer class="foot">
+      <p data-halal></p>
+      <p data-i18n="allergyNote"></p>
+      <p class="foot__small"><span data-i18n="protoNote"></span></p>
+    </footer>
+  </main>
+
+  <!-- Table list bar -->
+  <div class="listbar" id="listbar" hidden>
+    <button type="button" class="listbar__btn" id="listOpen">
+      <span class="listbar__count" id="listCount">0</span>
+      <span data-i18n="viewList"></span>
+      <span class="listbar__total" id="listTotal"></span>
+    </button>
+  </div>
+
+  <!-- Dish detail -->
+  <div class="sheet dish" id="dishSheet" role="dialog" aria-modal="true" aria-labelledby="dishName" hidden>
+    <div class="dish__stage" id="stage">
+      <div class="stage__top">
+        <button type="button" class="round-btn" id="dishClose" data-i18n-label="close">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="stage__top-right">
+          <button type="button" class="round-btn" id="favBtn" aria-pressed="false" data-i18n-label="favourite">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          </button>
+          <button type="button" class="round-btn" id="shareBtn" data-i18n-label="share">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="stage__viewer" id="viewerSlot"></div>
+      <div class="stage__bottom">
+        <span class="chip chip--stage" id="sizeChip" hidden></span>
+        <span class="stage__hint" id="stageHint" data-i18n="dragHint"></span>
+      </div>
+    </div>
+
+    <div class="dish__body" id="dishBody">
+      <div class="dish__head">
+        <div>
+          <p class="eyebrow" id="dishCat"></p>
+          <h2 class="dish__name" id="dishName"></h2>
+        </div>
+        <p class="dish__price" id="dishPrice"></p>
+      </div>
+
+      <button type="button" class="ar-cta" id="arBtn">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>
+        <span class="ar-cta__text"><strong data-i18n="arCta"></strong><small data-i18n="arCtaSub"></small></span>
+      </button>
+
+      <p class="dish__story" id="dishStory"></p>
+
+      <dl class="facts" id="facts"></dl>
+
+      <div class="fit" id="fitNote" hidden></div>
+
+      <div class="seg" role="tablist" id="seg">
+        <button type="button" role="tab" class="seg__btn" data-tab="details" aria-selected="true" data-i18n="tabDetails"></button>
+        <button type="button" role="tab" class="seg__btn" data-tab="nutrition" aria-selected="false" data-i18n="tabNutrition"></button>
+        <button type="button" role="tab" class="seg__btn" data-tab="allergens" aria-selected="false" data-i18n="tabAllergens"></button>
+      </div>
+      <div class="panel" id="panel" role="tabpanel"></div>
+
+      <section class="custom" id="custom" aria-labelledby="customTitle">
+        <h3 class="h3" id="customTitle" data-i18n="customise"></h3>
+        <div id="optionGroups"></div>
+        <label class="note">
+          <span class="note__label" data-i18n="kitchenNote"></span>
+          <textarea id="noteInput" rows="2" maxlength="140" data-i18n-placeholder="kitchenNotePh"></textarea>
+        </label>
+      </section>
+
+      <section class="pairs" id="pairs">
+        <h3 class="h3" data-i18n="pairsWith"></h3>
+        <div class="pairs__row" id="pairsRow"></div>
+      </section>
+    </div>
+
+    <div class="dish__cta">
+      <div class="stepper" role="group" data-i18n-label="quantity">
+        <button type="button" class="stepper__btn" id="qtyMinus" data-i18n-label="less">−</button>
+        <output id="qty">1</output>
+        <button type="button" class="stepper__btn" id="qtyPlus" data-i18n-label="more">+</button>
+      </div>
+      <button type="button" class="btn btn--primary btn--grow" id="addBtn">
+        <span data-i18n="addToList"></span>
+        <span class="btn__price" id="addPrice"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Preferences -->
+  <div class="sheet sheet--bottom" id="prefSheet" role="dialog" aria-modal="true" aria-labelledby="prefTitle" hidden>
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <div class="sheet__head">
+      <h2 class="h2" id="prefTitle" data-i18n="prefTitle"></h2>
+      <button type="button" class="text-btn" id="prefClear" data-i18n="clear"></button>
+    </div>
+    <p class="muted" data-i18n="prefIntro"></p>
+    <fieldset class="group">
+      <legend data-i18n="diet"></legend>
+      <div class="toggles" id="dietToggles"></div>
+    </fieldset>
+    <fieldset class="group">
+      <legend data-i18n="avoid"></legend>
+      <div class="toggles" id="avoidToggles"></div>
+    </fieldset>
+    <label class="switch">
+      <input type="checkbox" id="hideNonMatch">
+      <span class="switch__track" aria-hidden="true"></span>
+      <span data-i18n="hideNonMatch"></span>
+    </label>
+    <button type="button" class="btn btn--primary btn--block" id="prefApply" data-i18n="apply"></button>
+  </div>
+
+  <!-- Table list -->
+  <div class="sheet sheet--bottom" id="listSheet" role="dialog" aria-modal="true" aria-labelledby="listTitle" hidden>
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <div class="sheet__head">
+      <h2 class="h2" id="listTitle" data-i18n="listTitle"></h2>
+      <button type="button" class="text-btn" id="listClose" data-i18n="close"></button>
+    </div>
+    <p class="muted" data-i18n="listIntro"></p>
+    <ul class="list" id="listItems"></ul>
+    <div class="list__totals" id="listTotals"></div>
+    <div class="list__actions">
+      <button type="button" class="btn btn--ghost" id="listShare" data-i18n="shareList"></button>
+      <button type="button" class="btn btn--primary" id="staffBtn" data-i18n="showStaff"></button>
+    </div>
+  </div>
+
+  <!-- Staff view -->
+  <div class="staff" id="staffView" role="dialog" aria-modal="true" aria-labelledby="staffTitle" hidden>
+    <div class="staff__inner">
+      <p class="eyebrow" data-i18n="staffEyebrow"></p>
+      <h2 class="staff__title" id="staffTitle"></h2>
+      <ol class="staff__list" id="staffList"></ol>
+      <p class="staff__total" id="staffTotal"></p>
+      <button type="button" class="btn btn--ghost btn--block" id="staffClose" data-i18n="done"></button>
+    </div>
+  </div>
+
+  <!-- QR / AR unavailable -->
+  <div class="sheet sheet--center" id="qrSheet" role="dialog" aria-modal="true" aria-labelledby="qrTitle" hidden>
+    <h2 class="h2" id="qrTitle" data-i18n="qrTitle"></h2>
+    <p class="muted" data-i18n="qrBody"></p>
+    <div class="qr" id="qrBox"></div>
+    <button type="button" class="btn btn--ghost btn--block" id="qrClose" data-i18n="close"></button>
+  </div>
+
+  <!-- Onboarding -->
+  <div class="onboard" id="onboard" role="dialog" aria-modal="true" aria-labelledby="obTitle" hidden>
+    <div class="onboard__card">
+      <ol class="onboard__steps" id="obSteps"></ol>
+      <div class="onboard__nav">
+        <div class="dots" id="obDots" aria-hidden="true"></div>
+        <div class="onboard__btns">
+          <button type="button" class="text-btn" id="obSkip" data-i18n="skip"></button>
+          <button type="button" class="btn btn--primary" id="obNext" data-autofocus></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+  <noscript><p class="noscript">This menu needs JavaScript to show dishes in 3D.</p></noscript>
+</body>
+</html>

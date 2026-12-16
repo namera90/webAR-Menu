@@ -1,0 +1,471 @@
+{
+  "restaurant": {
+    "name": "Teduh",
+    "tagline": { "en": "Café & Kitchen", "bm": "Kafe & Dapur" },
+    "currency": "RM",
+    "halalNote": {
+      "en": "All meat is from halal-certified suppliers. No pork or alcohol is used in our kitchen.",
+      "bm": "Semua daging dibekalkan oleh pembekal yang diperakui halal. Tiada babi atau alkohol digunakan di dapur kami."
+    }
+  },
+  "categories": [
+    { "id": "coffee", "name": { "en": "Coffee & Drinks", "bm": "Kopi & Minuman" } },
+    { "id": "brunch", "name": { "en": "Brunch", "bm": "Sarapan Lewat" } },
+    { "id": "bakes", "name": { "en": "Bakes & Desserts", "bm": "Pastri & Pencuci Mulut" } }
+  ],
+  "dishes": [
+    {
+      "id": "flat-white",
+      "category": "coffee",
+      "model": "assets/models/flat-white.glb",
+      "iosModel": null,
+      "poster": "assets/posters/flat-white.webp",
+      "price": 11.0,
+      "prepMinutes": 4,
+      "tags": ["popular"],
+      "name": { "en": "Flat White", "bm": "Flat White" },
+      "short": {
+        "en": "Double ristretto with silky microfoam.",
+        "bm": "Ristretto berganda dengan buih susu yang lembut."
+      },
+      "story": {
+        "en": "Our house blend of Arabica beans, roasted in small batches every week. Pulled short and topped with velvety steamed milk for a strong, smooth cup.",
+        "bm": "Campuran biji Arabica istimewa kami, dipanggang dalam kuantiti kecil setiap minggu. Dibancuh pekat dan disiram susu kukus yang lembut untuk secawan kopi yang kuat dan licin."
+      },
+      "portion": { "en": "180 ml cup", "bm": "Cawan 180 ml" },
+      "ingredients": {
+        "en": ["Arabica espresso (house blend)", "Steamed fresh milk"],
+        "bm": ["Espresso Arabica (campuran istimewa)", "Susu segar kukus"]
+      },
+      "sourcing": {
+        "en": "Fresh milk from a dairy farm in Pahang.",
+        "bm": "Susu segar dari ladang tenusu di Pahang."
+      },
+      "allergens": ["dairy"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 120, "protein": 7, "carbs": 9, "sugar": 9, "fat": 6, "sodium": 95 },
+      "options": [
+        {
+          "id": "milk",
+          "type": "single",
+          "label": { "en": "Milk", "bm": "Susu" },
+          "choices": [
+            { "id": "fresh", "label": { "en": "Fresh milk", "bm": "Susu segar" }, "price": 0 },
+            { "id": "oat", "label": { "en": "Oat milk", "bm": "Susu oat" }, "price": 1.5,
+              "removeAllergens": ["dairy"], "addAllergens": ["gluten"], "addDiet": ["vegan"],
+              "nutrition": { "kcal": 10, "protein": -5, "carbs": 4, "sugar": -5, "fat": 1, "sodium": 10 } },
+            { "id": "almond", "label": { "en": "Almond milk", "bm": "Susu badam" }, "price": 1.5,
+              "removeAllergens": ["dairy"], "addAllergens": ["nuts"], "addDiet": ["vegan"],
+              "nutrition": { "kcal": -55, "protein": -6, "carbs": -7, "sugar": -8, "fat": -3, "sodium": 40 } }
+          ]
+        },
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "Extras", "bm": "Tambahan" },
+          "choices": [
+            { "id": "shot", "label": { "en": "Extra espresso shot", "bm": "Tambah satu shot espresso" }, "price": 2.0,
+              "nutrition": { "kcal": 3 } },
+            { "id": "gula", "label": { "en": "Gula melaka syrup", "bm": "Sirap gula melaka" }, "price": 1.0,
+              "nutrition": { "kcal": 40, "carbs": 10, "sugar": 10 } }
+          ]
+        }
+      ],
+      "pairs": ["butter-croissant", "pandan-basque-cheesecake"]
+    },
+    {
+      "id": "iced-gula-melaka-latte",
+      "category": "coffee",
+      "model": "assets/models/iced-gula-melaka-latte.glb",
+      "iosModel": null,
+      "poster": "assets/posters/iced-gula-melaka-latte.webp",
+      "price": 14.0,
+      "prepMinutes": 5,
+      "tags": ["signature"],
+      "name": { "en": "Iced Gula Melaka Latte", "bm": "Latte Gula Melaka Ais" },
+      "short": {
+        "en": "Palm sugar, cold milk and espresso in layers.",
+        "bm": "Gula melaka, susu sejuk dan espresso berlapis."
+      },
+      "story": {
+        "en": "Our signature drink. Smoky gula melaka at the bottom, cold milk in the middle and a double shot on top. Stir it before your first sip.",
+        "bm": "Minuman istimewa kami. Gula melaka yang wangi di bawah, susu sejuk di tengah dan dua shot espresso di atas. Kacau dahulu sebelum menghirup."
+      },
+      "portion": { "en": "350 ml glass", "bm": "Gelas 350 ml" },
+      "ingredients": {
+        "en": ["Gula melaka (palm sugar) syrup", "Fresh milk", "Arabica espresso", "Ice"],
+        "bm": ["Sirap gula melaka", "Susu segar", "Espresso Arabica", "Ais"]
+      },
+      "sourcing": {
+        "en": "Gula melaka from a family producer in Melaka.",
+        "bm": "Gula melaka daripada pengusaha keluarga di Melaka."
+      },
+      "allergens": ["dairy"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 210, "protein": 8, "carbs": 34, "sugar": 32, "fat": 6, "sodium": 110 },
+      "options": [
+        {
+          "id": "milk",
+          "type": "single",
+          "label": { "en": "Milk", "bm": "Susu" },
+          "choices": [
+            { "id": "fresh", "label": { "en": "Fresh milk", "bm": "Susu segar" }, "price": 0 },
+            { "id": "oat", "label": { "en": "Oat milk", "bm": "Susu oat" }, "price": 1.5,
+              "removeAllergens": ["dairy"], "addAllergens": ["gluten"], "addDiet": ["vegan"],
+              "nutrition": { "kcal": 15, "protein": -5, "carbs": 5, "sugar": -6, "fat": 1 } },
+            { "id": "almond", "label": { "en": "Almond milk", "bm": "Susu badam" }, "price": 1.5,
+              "removeAllergens": ["dairy"], "addAllergens": ["nuts"], "addDiet": ["vegan"],
+              "nutrition": { "kcal": -60, "protein": -6, "carbs": -8, "sugar": -9, "fat": -3 } }
+          ]
+        },
+        {
+          "id": "sweet",
+          "type": "single",
+          "label": { "en": "Sweetness", "bm": "Tahap manis" },
+          "choices": [
+            { "id": "normal", "label": { "en": "Normal", "bm": "Biasa" }, "price": 0 },
+            { "id": "less", "label": { "en": "Less sweet", "bm": "Kurang manis" }, "price": 0,
+              "nutrition": { "kcal": -40, "carbs": -10, "sugar": -10 } }
+          ]
+        }
+      ],
+      "pairs": ["butter-croissant", "pancake-stack"]
+    },
+    {
+      "id": "avocado-sourdough",
+      "category": "brunch",
+      "model": "assets/models/avocado-sourdough.glb",
+      "iosModel": null,
+      "poster": "assets/posters/avocado-sourdough.webp",
+      "price": 26.0,
+      "prepMinutes": 12,
+      "tags": ["popular"],
+      "name": { "en": "Avocado Sourdough", "bm": "Roti Sourdough Avokado" },
+      "short": {
+        "en": "Smashed avocado, poached egg, chilli flakes.",
+        "bm": "Avokado lenyek, telur rebus separuh masak, cili kering."
+      },
+      "story": {
+        "en": "Thick-cut sourdough, toasted until crisp, topped with lime-seasoned avocado and a soft poached egg. A light dusting of chilli flakes for a gentle kick.",
+        "bm": "Roti sourdough tebal yang dibakar rangup, dihidang dengan avokado berperisa limau nipis dan telur rebus separuh masak. Ditabur sedikit cili kering untuk rasa pedas yang ringan."
+      },
+      "portion": { "en": "1 slice, 1 egg", "bm": "1 keping, 1 biji telur" },
+      "ingredients": {
+        "en": ["Sourdough bread", "Avocado", "Free-range egg", "Lime", "Chilli flakes", "Olive oil", "Sea salt"],
+        "bm": ["Roti sourdough", "Avokado", "Telur ayam kampung", "Limau nipis", "Cili kering", "Minyak zaitun", "Garam laut"]
+      },
+      "sourcing": {
+        "en": "Sourdough baked in-house every morning. Eggs from free-range farms in Perak.",
+        "bm": "Sourdough dibakar sendiri setiap pagi. Telur dari ladang ayam kampung di Perak."
+      },
+      "allergens": ["gluten", "egg"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 520, "protein": 17, "carbs": 46, "sugar": 3, "fat": 30, "sodium": 640 },
+      "options": [
+        {
+          "id": "bread",
+          "type": "single",
+          "label": { "en": "Bread", "bm": "Roti" },
+          "choices": [
+            { "id": "sourdough", "label": { "en": "Sourdough", "bm": "Sourdough" }, "price": 0 },
+            { "id": "gf", "label": { "en": "Gluten-free bread", "bm": "Roti bebas gluten" }, "price": 3.0,
+              "removeAllergens": ["gluten"],
+              "nutrition": { "kcal": -20, "protein": -3, "carbs": 2 } }
+          ]
+        },
+        {
+          "id": "egg",
+          "type": "single",
+          "label": { "en": "Egg", "bm": "Telur" },
+          "choices": [
+            { "id": "poached", "label": { "en": "Poached egg", "bm": "Telur rebus separuh masak" }, "price": 0 },
+            { "id": "none", "label": { "en": "No egg", "bm": "Tanpa telur" }, "price": -2.0,
+              "removeAllergens": ["egg"], "addDiet": ["vegan"],
+              "nutrition": { "kcal": -75, "protein": -6, "fat": -5, "sodium": -70 } }
+          ]
+        },
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "Add-ons", "bm": "Tambahan" },
+          "choices": [
+            { "id": "egg2", "label": { "en": "Extra poached egg", "bm": "Tambah telur" }, "price": 3.0,
+              "addAllergens": ["egg"], "removeDiet": ["vegan"],
+              "nutrition": { "kcal": 75, "protein": 6, "fat": 5, "sodium": 70 } },
+            { "id": "feta", "label": { "en": "Feta crumble", "bm": "Taburan keju feta" }, "price": 4.0,
+              "addAllergens": ["dairy"], "removeDiet": ["vegan"],
+              "nutrition": { "kcal": 80, "protein": 4, "fat": 6, "sodium": 320 } }
+          ]
+        }
+      ],
+      "pairs": ["flat-white", "iced-gula-melaka-latte"]
+    },
+    {
+      "id": "pancake-stack",
+      "category": "brunch",
+      "model": "assets/models/pancake-stack.glb",
+      "iosModel": null,
+      "poster": "assets/posters/pancake-stack.webp",
+      "price": 22.0,
+      "prepMinutes": 15,
+      "tags": [],
+      "name": { "en": "Buttermilk Pancake Stack", "bm": "Pancake Buttermilk Bertingkat" },
+      "short": {
+        "en": "Four fluffy pancakes, berries, cultured butter.",
+        "bm": "Empat keping pancake gebu, beri dan mentega berbudaya."
+      },
+      "story": {
+        "en": "Made to order from our buttermilk batter and cooked on a cast-iron griddle. Finished with mixed berries, a pat of butter and your choice of syrup.",
+        "bm": "Dimasak mengikut pesanan daripada adunan buttermilk kami di atas kuali besi. Dihidang dengan beri campuran, sekeping mentega dan sirap pilihan anda."
+      },
+      "portion": { "en": "4 pancakes", "bm": "4 keping pancake" },
+      "ingredients": {
+        "en": ["Wheat flour", "Buttermilk", "Free-range egg", "Butter", "Blueberries", "Raspberries", "Maple syrup"],
+        "bm": ["Tepung gandum", "Buttermilk", "Telur ayam kampung", "Mentega", "Beri biru", "Raspberi", "Sirap maple"]
+      },
+      "sourcing": {
+        "en": "Berries are frozen at peak ripeness and thawed fresh each morning.",
+        "bm": "Beri disejukbekukan ketika paling masak dan dicairkan segar setiap pagi."
+      },
+      "allergens": ["gluten", "dairy", "egg"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 640, "protein": 15, "carbs": 98, "sugar": 38, "fat": 20, "sodium": 780 },
+      "options": [
+        {
+          "id": "stack",
+          "type": "single",
+          "label": { "en": "Stack size", "bm": "Saiz timbunan" },
+          "choices": [
+            { "id": "four", "label": { "en": "4 pancakes", "bm": "4 keping" }, "price": 0 },
+            { "id": "three", "label": { "en": "3 pancakes", "bm": "3 keping" }, "price": -4.0,
+              "nutrition": { "kcal": -140, "protein": -3, "carbs": -22, "sugar": -4, "fat": -4, "sodium": -180 } }
+          ]
+        },
+        {
+          "id": "syrup",
+          "type": "single",
+          "label": { "en": "Syrup", "bm": "Sirap" },
+          "choices": [
+            { "id": "maple", "label": { "en": "Maple syrup", "bm": "Sirap maple" }, "price": 0 },
+            { "id": "gula", "label": { "en": "Gula melaka syrup", "bm": "Sirap gula melaka" }, "price": 0 }
+          ]
+        },
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "Add-ons", "bm": "Tambahan" },
+          "choices": [
+            { "id": "berries", "label": { "en": "Extra berries", "bm": "Tambah beri" }, "price": 4.0,
+              "nutrition": { "kcal": 30, "carbs": 7, "sugar": 5 } },
+            { "id": "icecream", "label": { "en": "Vanilla ice cream", "bm": "Aiskrim vanila" }, "price": 5.0,
+              "addAllergens": ["dairy", "egg"],
+              "nutrition": { "kcal": 140, "protein": 2, "carbs": 16, "sugar": 14, "fat": 7, "sodium": 50 } }
+          ]
+        }
+      ],
+      "pairs": ["iced-gula-melaka-latte", "flat-white"]
+    },
+    {
+      "id": "dragon-fruit-bowl",
+      "category": "brunch",
+      "model": "assets/models/dragon-fruit-bowl.glb",
+      "iosModel": null,
+      "poster": "assets/posters/dragon-fruit-bowl.webp",
+      "price": 21.0,
+      "prepMinutes": 7,
+      "tags": ["new"],
+      "name": { "en": "Dragon Fruit Smoothie Bowl", "bm": "Mangkuk Smoothie Buah Naga" },
+      "short": {
+        "en": "Red dragon fruit, banana, almond granola, kiwi.",
+        "bm": "Buah naga merah, pisang, granola badam, kiwi."
+      },
+      "story": {
+        "en": "Frozen red dragon fruit and banana blended thick, then topped with crunchy granola, fresh kiwi and toasted coconut. Plant-based and naturally sweet.",
+        "bm": "Buah naga merah dan pisang beku dikisar pekat, kemudian ditabur granola rangup, kiwi segar dan kelapa bakar. Berasaskan tumbuhan dan manis secara semula jadi."
+      },
+      "portion": { "en": "Large bowl", "bm": "Mangkuk besar" },
+      "ingredients": {
+        "en": ["Red dragon fruit", "Banana", "Almond & oat granola", "Kiwi", "Toasted coconut", "Coconut water"],
+        "bm": ["Buah naga merah", "Pisang", "Granola badam & oat", "Kiwi", "Kelapa bakar", "Air kelapa"]
+      },
+      "sourcing": {
+        "en": "Dragon fruit from farms in Johor.",
+        "bm": "Buah naga dari ladang di Johor."
+      },
+      "allergens": ["nuts", "gluten"],
+      "diet": ["vegetarian", "vegan"],
+      "nutrition": { "kcal": 380, "protein": 8, "carbs": 62, "sugar": 36, "fat": 12, "sodium": 60 },
+      "options": [
+        {
+          "id": "crunch",
+          "type": "single",
+          "label": { "en": "Crunch topping", "bm": "Taburan rangup" },
+          "choices": [
+            { "id": "granola", "label": { "en": "Almond & oat granola", "bm": "Granola badam & oat" }, "price": 0 },
+            { "id": "seeds", "label": { "en": "Pumpkin & sunflower seeds", "bm": "Biji labu & bunga matahari" }, "price": 1.0,
+              "removeAllergens": ["nuts", "gluten"],
+              "nutrition": { "kcal": -10, "protein": 3, "carbs": -12, "sugar": -6, "fat": 5 } }
+          ]
+        },
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "Add-ons", "bm": "Tambahan" },
+          "choices": [
+            { "id": "pb", "label": { "en": "Peanut butter drizzle", "bm": "Siraman mentega kacang" }, "price": 3.0,
+              "addAllergens": ["nuts"],
+              "nutrition": { "kcal": 95, "protein": 4, "carbs": 3, "sugar": 1, "fat": 8, "sodium": 70 } },
+            { "id": "chia", "label": { "en": "Chia seeds", "bm": "Biji chia" }, "price": 1.5,
+              "nutrition": { "kcal": 30, "protein": 1, "carbs": 2, "fat": 2 } }
+          ]
+        }
+      ],
+      "pairs": ["iced-gula-melaka-latte", "flat-white"]
+    },
+    {
+      "id": "pesto-chicken-panini",
+      "category": "brunch",
+      "model": "assets/models/pesto-chicken-panini.glb",
+      "iosModel": null,
+      "poster": "assets/posters/pesto-chicken-panini.webp",
+      "price": 24.0,
+      "prepMinutes": 10,
+      "tags": [],
+      "name": { "en": "Pesto Chicken Panini", "bm": "Panini Ayam Pesto" },
+      "short": {
+        "en": "Grilled chicken, basil pesto, mozzarella.",
+        "bm": "Ayam panggang, pesto selasih, keju mozzarella."
+      },
+      "story": {
+        "en": "Herb-marinated chicken breast, house basil pesto and melted mozzarella, pressed in ciabatta until golden. Served with a small side of greens.",
+        "bm": "Isi dada ayam yang diperap dengan herba, pesto selasih buatan sendiri dan keju mozzarella cair, ditekan dalam roti ciabatta sehingga keemasan. Dihidang bersama sedikit sayur hijau."
+      },
+      "portion": { "en": "1 panini, cut in half", "bm": "1 panini, dipotong dua" },
+      "ingredients": {
+        "en": ["Ciabatta", "Halal chicken breast", "Basil & pine nut pesto", "Mozzarella", "Mixed greens"],
+        "bm": ["Roti ciabatta", "Dada ayam halal", "Pesto selasih & kacang pain", "Keju mozzarella", "Sayur hijau campuran"]
+      },
+      "sourcing": {
+        "en": "Chicken from a halal-certified supplier in Selangor.",
+        "bm": "Ayam daripada pembekal yang diperakui halal di Selangor."
+      },
+      "allergens": ["gluten", "dairy", "nuts"],
+      "diet": [],
+      "nutrition": { "kcal": 610, "protein": 38, "carbs": 52, "sugar": 4, "fat": 27, "sodium": 1020 },
+      "options": [
+        {
+          "id": "pesto",
+          "type": "single",
+          "label": { "en": "Pesto", "bm": "Pesto" },
+          "choices": [
+            { "id": "classic", "label": { "en": "Basil & pine nut", "bm": "Selasih & kacang pain" }, "price": 0 },
+            { "id": "nutfree", "label": { "en": "Nut-free basil pesto", "bm": "Pesto selasih tanpa kacang" }, "price": 0,
+              "removeAllergens": ["nuts"],
+              "nutrition": { "kcal": -25, "fat": -3 } }
+          ]
+        },
+        {
+          "id": "cheese",
+          "type": "single",
+          "label": { "en": "Cheese", "bm": "Keju" },
+          "choices": [
+            { "id": "mozzarella", "label": { "en": "Mozzarella", "bm": "Mozzarella" }, "price": 0 },
+            { "id": "none", "label": { "en": "No cheese", "bm": "Tanpa keju" }, "price": -2.0,
+              "removeAllergens": ["dairy"],
+              "nutrition": { "kcal": -90, "protein": -6, "fat": -7, "sodium": -180 } }
+          ]
+        }
+      ],
+      "pairs": ["iced-gula-melaka-latte", "flat-white"]
+    },
+    {
+      "id": "butter-croissant",
+      "category": "bakes",
+      "model": "assets/models/butter-croissant.glb",
+      "iosModel": null,
+      "poster": "assets/posters/butter-croissant.webp",
+      "price": 9.5,
+      "prepMinutes": 3,
+      "tags": [],
+      "name": { "en": "Butter Croissant", "bm": "Croissant Mentega" },
+      "short": {
+        "en": "Laminated over three days. Crisp, flaky, warm.",
+        "bm": "Dilapis selama tiga hari. Rangup, berlapis, panas."
+      },
+      "story": {
+        "en": "Our pastry is folded with cultured butter and rested over three days for deep flavour and a honeycomb crumb. Warmed in the oven before serving.",
+        "bm": "Pastri kami dilipat dengan mentega berbudaya dan direhatkan selama tiga hari untuk rasa yang mendalam dan tekstur berongga. Dipanaskan dalam ketuhar sebelum dihidang."
+      },
+      "portion": { "en": "1 piece", "bm": "1 biji" },
+      "ingredients": {
+        "en": ["Wheat flour", "Cultured butter", "Free-range egg", "Milk", "Sugar", "Yeast", "Salt"],
+        "bm": ["Tepung gandum", "Mentega berbudaya", "Telur ayam kampung", "Susu", "Gula", "Yis", "Garam"]
+      },
+      "sourcing": {
+        "en": "Baked in-house every morning.",
+        "bm": "Dibakar sendiri setiap pagi."
+      },
+      "allergens": ["gluten", "dairy", "egg"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 270, "protein": 5, "carbs": 28, "sugar": 5, "fat": 15, "sodium": 310 },
+      "options": [
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "On the side", "bm": "Hidangan sampingan" },
+          "choices": [
+            { "id": "jam", "label": { "en": "Strawberry jam", "bm": "Jem strawberi" }, "price": 1.5,
+              "nutrition": { "kcal": 50, "carbs": 13, "sugar": 12 } },
+            { "id": "kaya", "label": { "en": "Pandan kaya", "bm": "Kaya pandan" }, "price": 2.0,
+              "addAllergens": ["egg"],
+              "nutrition": { "kcal": 70, "protein": 1, "carbs": 11, "sugar": 10, "fat": 3 } }
+          ]
+        }
+      ],
+      "pairs": ["flat-white", "iced-gula-melaka-latte"]
+    },
+    {
+      "id": "pandan-basque-cheesecake",
+      "category": "bakes",
+      "model": "assets/models/pandan-basque-cheesecake.glb",
+      "iosModel": null,
+      "poster": "assets/posters/pandan-basque-cheesecake.webp",
+      "price": 16.0,
+      "prepMinutes": 2,
+      "tags": ["signature"],
+      "name": { "en": "Pandan Burnt Basque Cheesecake", "bm": "Kek Keju Basque Pandan" },
+      "short": {
+        "en": "Caramelised top, creamy pandan centre.",
+        "bm": "Bahagian atas berkaramel, tengah pandan yang berkrim."
+      },
+      "story": {
+        "en": "Baked hot and fast for a deeply caramelised top, with a soft, creamy centre infused with fresh pandan juice. Served with a spoon of whipped cream.",
+        "bm": "Dibakar pada suhu tinggi dengan cepat supaya bahagian atasnya berkaramel, manakala bahagian tengahnya lembut dan berkrim dengan jus pandan segar. Dihidang bersama sesudu krim putar."
+      },
+      "portion": { "en": "1 slice (1/8 cake)", "bm": "1 potong (1/8 kek)" },
+      "ingredients": {
+        "en": ["Cream cheese", "Fresh cream", "Free-range egg", "Sugar", "Pandan juice", "Wheat flour"],
+        "bm": ["Keju krim", "Krim segar", "Telur ayam kampung", "Gula", "Jus pandan", "Tepung gandum"]
+      },
+      "sourcing": {
+        "en": "Pandan leaves from our supplier's garden in Kuala Selangor.",
+        "bm": "Daun pandan dari kebun pembekal kami di Kuala Selangor."
+      },
+      "allergens": ["dairy", "egg", "gluten"],
+      "diet": ["vegetarian"],
+      "nutrition": { "kcal": 430, "protein": 8, "carbs": 30, "sugar": 24, "fat": 31, "sodium": 290 },
+      "options": [
+        {
+          "id": "extras",
+          "type": "multi",
+          "label": { "en": "Add-ons", "bm": "Tambahan" },
+          "choices": [
+            { "id": "berries", "label": { "en": "Fresh berries", "bm": "Beri segar" }, "price": 3.0,
+              "nutrition": { "kcal": 25, "carbs": 6, "sugar": 4 } }
+          ]
+        }
+      ],
+      "pairs": ["flat-white", "iced-gula-melaka-latte"]
+    }
+  ]
+}
