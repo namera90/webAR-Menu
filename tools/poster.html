@@ -13,5 +13,17 @@ window.renderPoster = (src) => new Promise((resolve, reject) => {
   mv.addEventListener('error', (e) => reject(String(e.detail?.type || 'error')), { once: true });
   mv.src = src;
 });
+window.exportUSDZ = (src) => new Promise((resolve, reject) => {
+  mv.addEventListener('load', async () => {
+    try {
+      const url = await mv.prepareUSDZ();
+      const buf = await (await fetch(url)).arrayBuffer();
+      const bytes = new Uint8Array(buf); let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+      resolve(btoa(bin));
+    } catch (e) { reject(String(e)); }
+  }, { once: true });
+  mv.src = src;
+});
 window.ready = customElements.whenDefined('model-viewer');
 </script></body></html>

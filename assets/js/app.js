@@ -1,4 +1,4 @@
-import { STRINGS, ALLERGENS, DIETS } from './i18n.js';
+import { STRINGS, ALLERGENS, DIETS } from './i18n.js?v=3';
 
 /* ------------------------------------------------------------------ *
  * Small helpers
@@ -498,8 +498,10 @@ async function startAR() {
   // Quick Look from a direct user gesture.
   if (viewer && viewer.canActivateAR) {
     if (isIOS() && state.current) {
-      const src = state.current.dish.model + quickLookHash();
-      if (viewer.getAttribute('src') !== src) viewer.setAttribute('src', src);
+      // Apple's documented route: a hosted .usdz with the banner in its URL fragment.
+      const d = state.current.dish;
+      if (d.iosModel) viewer.setAttribute('ios-src', d.iosModel + quickLookHash());
+      else viewer.setAttribute('src', d.model + quickLookHash());
     }
     toast(t('arStarting'));
     viewer.activateAR();
