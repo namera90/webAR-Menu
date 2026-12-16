@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dish details</title>
+<!--
+  Banner shown inside iOS AR Quick Look (the "custom" banner).
+  Apple renders this page at the bottom of the AR view; tapping anywhere on
+  it sends a message back to the menu, which adds the dish to the table list.
+  All content arrives in the query string so it renders instantly.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --surface: #FFFDF9; --ink: #1F1B17; --ink-2: #5A5148; --ink-3: #8A8076;
+    --line: #E7E0D4; --accent: #23412F; --accent-ink: #F4F1EA;
+    --ok: #2F5A3D; --ok-soft: #E4EDE3; --adj: #7A5A12; --adj-soft: #F3EBD4;
+    --warn: #9A3412; --warn-soft: #F6E4DA;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--surface); color: var(--ink);
+    font: 400 13px/1.3 'DM Sans', -apple-system, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; -webkit-user-select: none; user-select: none;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 10px 16px 12px; gap: 9px; overflow: hidden;
+  }
+  .top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .name { font: 500 18px/1.15 'Fraunces', 'Iowan Old Style', Georgia, serif; letter-spacing: -.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .price { font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .macros { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 12px; }
+  .m { padding: 6px 10px; }
+  .m + .m { border-left: 1px solid var(--line); }
+  .m b { display: block; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .m span { font-size: 11px; color: var(--ink-3); }
+
+  .bottom { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .line { margin: 0; font-size: 12.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line .lbl { color: var(--ink-3); }
+  .line .hit { color: var(--warn); font-weight: 600; }
+  .status { display: flex; align-items: center; gap: 5px; font-weight: 600; }
+  .status.ok { color: var(--ok); }
+  .status.adj { color: var(--adj); }
+  .status.no { color: var(--warn); }
+  .status span { overflow: hidden; text-overflow: ellipsis; }
+  .status svg { flex: none; width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cta { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px 8px 10px; border-radius: 99px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 13px; white-space: nowrap; }
+  .cta svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+</style>
+</head>
+<body>
+  <div class="top"><div class="name" id="n"></div><div class="price" id="p"></div></div>
+  <div class="macros" id="m"></div>
+  <div class="bottom"><div class="info" id="t"></div><div class="cta"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span id="c"></span></div></div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const g = (k) => q.get(k) || '';
+  const el = (id) => document.getElementById(id);
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const ICON = {
+    ok: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+    adj: '<svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
+    no: '<svg viewBox="0 0 24 24"><path d="M12 4 2.5 20h19L12 4z"/><path d="M12 10v4.5M12 17.5h.01"/></svg>',
+  };
+  document.documentElement.lang = g('lang') === 'bm' ? 'ms' : 'en';
+  el('n').textContent = g('n');
+  el('p').textContent = g('p');
+  el('c').textContent = g('cta');
+  // macros: "value|label" pairs separated by ~
+  el('m').innerHTML = g('m').split('~').filter(Boolean).map((pair) => {
+    const [v, l] = pair.split('|');
+    return `<div class="m"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+  }).join('');
+  // Status line (only when the guest has set preferences), then allergens.
+  const hits = new Set(g('h').split(',').filter(Boolean));
+  const fit = g('fit');
+  const list = g('a').split(',').filter(Boolean);
+  const lines = [];
+  if (fit) lines.push(`<p class="line status ${fit}">${ICON[fit] || ''}<span>${esc(g('ft'))}</span></p>`);
+  lines.push(list.length
+    ? `<p class="line"><span class="lbl">${esc(g('cl'))}</span> ${list.map((a) => hits.has(a) ? `<span class="hit">${esc(a)}</span>` : esc(a)).join(', ')}</p>`
+    : `<p class="line">${esc(g('af'))}</p>`);
+  el('t').innerHTML = lines.join('');
+</script>
+</body>
+</html>

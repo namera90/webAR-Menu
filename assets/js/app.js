@@ -383,7 +383,46 @@ function getViewer() {
   };
   for (const [k, v] of Object.entries(attrs)) viewer.setAttribute(k, v);
   // Hide the built-in AR button; we use our own, larger call to action.
-  viewer.innerHTML = '<span slot="ar-button" hidden></span><div slot="progress-bar" class="mv-progress"><span></span></div>';
+  viewer.innerHTML = `<span slot="ar-button" hidden></span><div slot="progress-bar" class="mv-progress"><span></span></div>
+    <div class="arx" id="arx">
+      <div class="arx__card">
+        <div class="arx__head">
+          <button type="button" class="arx__nav" data-arx="prev" aria-label="Previous dish"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="arx__title"><p class="arx__name" id="arxName"></p><p class="arx__meta" id="arxMeta"></p></div>
+          <button type="button" class="arx__nav" data-arx="next" aria-label="Next dish"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="arx__tabs" role="tablist">
+          <button type="button" class="arx__tab" data-arx-tab="nutrition" aria-selected="false"></button>
+          <button type="button" class="arx__tab" data-arx-tab="allergens" aria-selected="false"></button>
+        </div>
+        <div class="arx__panel" id="arxPanel" hidden></div>
+        <button type="button" class="arx__add" data-arx="add"><span id="arxAddLabel"></span><span id="arxAddPrice"></span></button>
+      </div>
+    </div>`;
+  const arx = $('#arx', viewer);
+  // Taps on the panel must not place or move the dish in AR.
+  arx.addEventListener('beforexrselect', (e) => e.preventDefault());
+  arx.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !state.current) return;
+    if (b.dataset.arxTab) {
+      arxTab = arxTab === b.dataset.arxTab ? null : b.dataset.arxTab;
+      renderAROverlay();
+    } else if (b.dataset.arx === 'add') {
+      addCurrentToList({ close: false });
+      b.classList.add('is-done');
+      setTimeout(() => b.classList.remove('is-done'), 1400);
+    } else if (b.dataset.arx === 'prev' || b.dataset.arx === 'next') {
+      const ids = state.menu.dishes.map((d) => d.id);
+      const i = ids.indexOf(state.current.dish.id);
+      const next = ids[(i + (b.dataset.arx === 'next' ? 1 : ids.length - 1)) % ids.length];
+      history.replaceState(null, '', `#/dish/${next}`);
+      openDish(next);
+    }
+  });
+  viewer.addEventListener('quick-look-button-tapped', () => {
+    if (state.current) addCurrentToList({ close: false });
+  });
 
   viewer.addEventListener('progress', (e) => {
     const p = e.detail.totalProgress;
@@ -419,10 +458,49 @@ function updateSizeChip() {
 
 const isTouchDevice = () => matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent);
 
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+/** Builds the Quick Look banner for the dish as the guest has configured it. */
+function quickLookHash() {
+  const c = state.current;
+  const cfg = currentConfig();
+  const n = cfg.nutrition;
+  const contains = ALLERGENS.filter((a) => cfg.allergens.has(a));
+  const issues = problems(cfg);
+  const params = new URLSearchParams({
+    lang: state.lang,
+    n: L(c.dish.name),
+    p: money(cfg.price),
+    m: [`${n.kcal}|kcal`, `${n.protein} g|${t('protein')}`, `${n.carbs} g|${t('carbsShort')}`, `${n.fat} g|${t('fat')}`].join('~'),
+    cl: t('contains') + ':',
+    a: contains.map((a) => t('allergen_' + a).toLowerCase()).join(','),
+    h: issues.allergens.map((a) => t('allergen_' + a).toLowerCase()).join(','),
+    af: t('noneListed'),
+    cta: t('arAddShort'),
+  });
+  if (hasPrefs()) {
+    const changed = changedChoiceLabels(c.dish, c.sel);
+    if (problemCount(issues)) {
+      params.set('fit', 'no');
+      params.set('ft', issues.diet.length && !issues.allergens.length ? issueText(issues) : t('notForYou'));
+    }
+    else if (changed.length) { params.set('fit', 'adj'); params.set('ft', t('adjustedShort')); }
+    else { params.set('fit', 'ok'); params.set('ft', t('suits')); }
+  }
+  const banner = new URL('ar-banner.html', location.href);
+  banner.search = params.toString();
+  banner.hash = '';
+  return `#custom=${encodeURIComponent(banner.toString())}&customHeight=large`;
+}
+
 async function startAR() {
   // Call activateAR() straight from the tap when we can: iOS only opens
   // Quick Look from a direct user gesture.
   if (viewer && viewer.canActivateAR) {
+    if (isIOS() && state.current) {
+      const src = state.current.dish.model + quickLookHash();
+      if (viewer.getAttribute('src') !== src) viewer.setAttribute('src', src);
+    }
     toast(t('arStarting'));
     viewer.activateAR();
     return;
@@ -484,12 +562,13 @@ async function openDish(id, { sel, qty = 1, note = '', editIndex = null } = {}) 
   mv.setAttribute('alt', `${L(dish.name)}, 3D`);
   mv.setAttribute('poster', dish.poster);
   if (dish.iosModel) mv.setAttribute('ios-src', dish.iosModel); else mv.removeAttribute('ios-src');
-  if (mv.getAttribute('src') !== dish.model) {
+  if ((mv.getAttribute('src') || '').split('#')[0] !== dish.model) {
     $('.mv-progress', mv)?.classList.remove('is-done');
     mv.setAttribute('src', dish.model);
   } else {
     updateSizeChip();
   }
+  renderAROverlay();
   mv.cameraOrbit = '25deg 62deg auto';
   mv.resetTurntableRotation?.();
   mv.jumpCameraToGoal?.();
@@ -534,12 +613,46 @@ function updateDish() {
     }
   }
   renderPanel();
+  renderAROverlay();
   // reflect option state
   $$('#optionGroups [data-group]').forEach((input) => {
     const g = input.dataset.group;
     const v = c.sel[g];
     input.checked = Array.isArray(v) ? v.includes(input.value) : v === input.value;
   });
+}
+
+let arxTab = null;
+function renderAROverlay() {
+  if (!viewer || !state.current) return;
+  const c = state.current;
+  const cfg = currentConfig();
+  const n = cfg.nutrition;
+  const issues = problems(cfg);
+  $('#arxName', viewer).textContent = L(c.dish.name);
+  let fitTxt = '';
+  if (hasPrefs()) fitTxt = problemCount(issues) ? issueText(issues) : t('suits');
+  $('#arxMeta', viewer).innerHTML = `${esc(money(cfg.price))} · ${n.kcal} kcal${fitTxt ? ` · <span class="${problemCount(issues) ? 'is-warn' : 'is-ok'}">${esc(fitTxt)}</span>` : ''}`;
+  $$('[data-arx-tab]', viewer).forEach((b) => {
+    b.textContent = t(b.dataset.arxTab === 'nutrition' ? 'tabNutrition' : 'tabAllergens');
+    b.setAttribute('aria-selected', String(b.dataset.arxTab === arxTab));
+  });
+  const panel = $('#arxPanel', viewer);
+  panel.hidden = !arxTab;
+  if (arxTab === 'nutrition') {
+    panel.innerHTML = `<div class="arx__macros">${[
+      [`${n.kcal}`, 'kcal'], [`${n.protein} g`, t('protein')], [`${n.carbs} g`, t('carbsShort')],
+      [`${n.fat} g`, t('fat')], [`${n.sugar} g`, t('sugarShort')], [`${n.sodium} mg`, t('sodium')],
+    ].map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('')}</div>`;
+  } else if (arxTab === 'allergens') {
+    const avoid = new Set(state.prefs.avoid);
+    const has = ALLERGENS.filter((a) => cfg.allergens.has(a));
+    panel.innerHTML = `<ul class="chips">${has.length
+      ? has.map((a) => `<li class="chip chip--warn${avoid.has(a) ? ' chip--hit' : ''}">${avoid.has(a) ? ICON.alert : ''}${esc(t('allergen_' + a))}</li>`).join('')
+      : `<li class="chip chip--ok">${ICON.check}${esc(t('noneListed'))}</li>`}</ul>`;
+  }
+  $('#arxAddLabel', viewer).textContent = t('addToList');
+  $('#arxAddPrice', viewer).textContent = money(cfg.price * c.qty);
 }
 
 function renderPanel() {
@@ -648,6 +761,21 @@ function closeDish() {
 /* ------------------------------------------------------------------ *
  * Table list
  * ------------------------------------------------------------------ */
+function addCurrentToList({ close }) {
+  const c = state.current;
+  const item = { dishId: c.dish.id, sel: structuredClone(c.sel), qty: c.qty, note: c.note.trim() };
+  const wasEdit = c.editIndex !== null;
+  if (wasEdit) state.list[c.editIndex] = item;
+  else {
+    const same = state.list.findIndex((i) => i.dishId === item.dishId && JSON.stringify(i.sel) === JSON.stringify(item.sel) && i.note === item.note);
+    if (same > -1) state.list[same].qty += item.qty; else state.list.push(item);
+  }
+  saveList();
+  if (close) closeDish();
+  if (wasEdit) { renderList(); toast(t('updated')); } else toast(t('added'));
+  if (wasEdit && !close) c.editIndex = null;
+}
+
 function saveList() { store.set('list', state.list); renderListBar(); }
 
 function lineInfo(item) {
@@ -885,19 +1013,7 @@ function bind() {
   $('#noteInput').addEventListener('input', (e) => { if (state.current) state.current.note = e.target.value; });
   $('#qtyMinus').addEventListener('click', () => { state.current.qty = Math.max(1, state.current.qty - 1); updateDish(); });
   $('#qtyPlus').addEventListener('click', () => { state.current.qty = Math.min(20, state.current.qty + 1); updateDish(); });
-  $('#addBtn').addEventListener('click', () => {
-    const c = state.current;
-    const item = { dishId: c.dish.id, sel: structuredClone(c.sel), qty: c.qty, note: c.note.trim() };
-    if (c.editIndex !== null) state.list[c.editIndex] = item;
-    else {
-      const same = state.list.findIndex((i) => i.dishId === item.dishId && JSON.stringify(i.sel) === JSON.stringify(item.sel) && i.note === item.note);
-      if (same > -1) state.list[same].qty += item.qty; else state.list.push(item);
-    }
-    const wasEdit = c.editIndex !== null;
-    saveList();
-    closeDish();
-    if (wasEdit) { renderList(); toast(t('updated')); } else toast(t('added'));
-  });
+  $('#addBtn').addEventListener('click', () => addCurrentToList({ close: true }));
 
   // Preferences
   $('#prefBtn').addEventListener('click', openPrefs);
@@ -1011,3 +1127,6 @@ async function init() {
 }
 
 init();
+
+// Test hook for checking the AR banner outside of iOS: open with ?debug
+if (params.has('debug')) window.dinewar = { quickLookHash, state };

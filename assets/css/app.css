@@ -391,3 +391,33 @@ model-viewer::part(default-progress-bar) { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* ---------------------------------------------------------- In-AR panel (Android WebXR)
+   Only visible while a WebXR session runs; the camera view stays clear above it. */
+.arx { display: none; }
+model-viewer[ar-status="session-started"] .arx {
+  display: block; position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  padding: 0 12px calc(14px + var(--safe-b)); pointer-events: none;
+  font-family: var(--sans); color: var(--ink);
+}
+.arx__card { pointer-events: auto; max-width: 460px; margin: 0 auto; background: var(--surface); border-radius: 22px; padding: 10px; box-shadow: 0 18px 40px -16px rgb(31 27 23 / .45); }
+.arx__head { display: grid; grid-template-columns: 40px 1fr 40px; align-items: center; gap: 6px; padding: 2px 0 8px; }
+.arx__nav { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink); }
+.arx__title { text-align: center; min-width: 0; }
+.arx__name { margin: 0; font: 500 18px/1.2 var(--serif); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.arx__meta { margin: 2px 0 0; font-size: 13px; color: var(--ink-2); }
+.arx__meta .is-ok { color: var(--ok); font-weight: 500; }
+.arx__meta .is-warn { color: var(--warn); font-weight: 600; }
+.arx__tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.arx__tab { min-height: 38px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-weight: 500; font-size: 14px; color: var(--ink-2); }
+.arx__tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.arx__panel { padding: 10px 2px 2px; }
+.arx__panel .chips { margin: 0; }
+.arx__macros { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 12px; }
+.arx__macros div { padding: 7px 10px; }
+.arx__macros div:nth-child(n+4) { border-top: 1px solid var(--line); }
+.arx__macros div:not(:nth-child(3n+1)) { border-left: 1px solid var(--line); }
+.arx__macros b { display: block; font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.arx__macros span { font-size: 11px; color: var(--ink-3); }
+.arx__add { margin-top: 8px; width: 100%; min-height: 50px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border: 0; border-radius: 14px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15px; transition: background .2s; }
+.arx__add.is-done { background: var(--ok); }
